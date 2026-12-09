@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Audio Production"
+  short_description: "Direct and verify music, ambience, effects, and voice"
+  default_prompt: "Use $vn-produce-audio to complete its production responsibility for this visual novel project."
+
+policy:
+  allow_implicit_invocation: false

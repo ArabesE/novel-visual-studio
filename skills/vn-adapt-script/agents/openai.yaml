@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Script Adaptation"
+  short_description: "Adapt the full text with traceable literary decisions"
+  default_prompt: "Use $vn-adapt-script to complete its production responsibility for this visual novel project."
+
+policy:
+  allow_implicit_invocation: false

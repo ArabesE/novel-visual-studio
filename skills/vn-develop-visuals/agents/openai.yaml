@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Visual Development"
+  short_description: "Derive a visual language from the specific work"
+  default_prompt: "Use $vn-develop-visuals to complete its production responsibility for this visual novel project."
+
+policy:
+  allow_implicit_invocation: false

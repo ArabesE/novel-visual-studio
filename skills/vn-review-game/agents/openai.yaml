@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Game Review"
+  short_description: "Review source fidelity, art, usability, and runtime"
+  default_prompt: "Use $vn-review-game to complete its production responsibility for this visual novel project."
+
+policy:
+  allow_implicit_invocation: false

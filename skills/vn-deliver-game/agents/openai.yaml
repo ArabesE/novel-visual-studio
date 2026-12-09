@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Game Delivery"
+  short_description: "Freeze tested builds and deliver maintainable files"
+  default_prompt: "Use $vn-deliver-game to complete its production responsibility for this visual novel project."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Project Director"
+  short_description: "Direct complete Ren'Py adaptations with verified reviews"
+  default_prompt: "Use $vn-direct-project to produce the complete supplied novel in Ren'Py, with work-specific direction and actual editorial, audiovisual, and runtime review."
+
+policy:
+  allow_implicit_invocation: true

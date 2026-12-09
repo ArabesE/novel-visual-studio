@@ -1,0 +1,19 @@
+# Python caches and local test outputs.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environments and credentials.
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Generated packages and operating-system metadata.
+/build/
+/dist/
+.DS_Store
+Thumbs.db

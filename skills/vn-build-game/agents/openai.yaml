@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Game Engineering"
+  short_description: "Build and test the actual visual novel runtime"
+  default_prompt: "Use $vn-build-game to complete its production responsibility for this visual novel project."
+
+policy:
+  allow_implicit_invocation: false

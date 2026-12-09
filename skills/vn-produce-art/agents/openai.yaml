@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Art Production"
+  short_description: "Produce consistent artwork and verify real assets"
+  default_prompt: "Use $vn-produce-art to complete its production responsibility for this visual novel project."
+
+policy:
+  allow_implicit_invocation: false

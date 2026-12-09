@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Scene Direction"
+  short_description: "Stage bodies, text, sound, and continuous scenes"
+  default_prompt: "Use $vn-stage-scenes to complete its production responsibility for this visual novel project."
+
+policy:
+  allow_implicit_invocation: false

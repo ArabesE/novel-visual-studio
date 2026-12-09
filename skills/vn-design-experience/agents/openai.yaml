@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Experience Design"
+  short_description: "Design agency, reading, accessibility, and flow"
+  default_prompt: "Use $vn-design-experience to complete its production responsibility for this visual novel project."
+
+policy:
+  allow_implicit_invocation: false

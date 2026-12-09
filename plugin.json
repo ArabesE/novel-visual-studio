@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "BlurredHuman"
+  },
+  "description": "A complete-novel production workflow requiring Ren'Py, with work-specific literary analysis, art, interaction, audio, staging, substantive quality review, and verified delivery.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "category": "Creativity",
+        "defaultPrompt": [
+          "Turn the attached complete novel into a visual novel, deriving its art, interaction, sound, and staging from the work.",
+          "Continue this visual novel project from its saved files and complete the next necessary production work.",
+          "Review this adaptation against the full source and the actual playable game, then fix the supported problems."
+        ],
+        "developerName": "BlurredHuman",
+        "displayName": "Novel Visual Studio",
+        "longDescription": "Turn a complete supplied novel into a work-specific Ren'Py visual novel through full-source reading, editorial decisions, compared creative treatments, complete adaptation, art and audio production, scene staging, continuous-scene review, and verified delivery. One director coordinates ten specialist skills. Includes tools for source import, editorial coverage, assets, state, recovery, Ren'Py compilation, method-specific review evidence, SDK-bound execution records, and release freezing. Actual listening and core-interaction testing are required for their respective acceptance; complete first versions remain candidates until reviewed. Browser delivery uses genuine Ren'Py exports. Uses the host's actual media and runtime capabilities; does not bundle media services or the SDK. All plugin instructions are English; game and conversation languages follow the user.",
+        "shortDescription": "Craft a novel into a full game"
+      }
+    }
+  },
+  "keywords": [
+    "visual novel",
+    "novel adaptation",
+    "narrative design",
+    "art direction",
+    "Ren'Py",
+    "game production"
+  ],
+  "name": "novel-visual-studio",
+  "version": "0.3.0"
+}
