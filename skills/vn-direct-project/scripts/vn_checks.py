@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import deque
 import io
 import math
+from pathlib import Path
 import re
 import tokenize
 
@@ -260,7 +261,7 @@ def review_method_error(root, review):
     return None
 
 
-def validate(root, release=False, state_limit=10000):
+def validate(root, release=False, state_limit=10000, *, stage=None):
     errors, warnings = [], []
     p = load_project(root)
     units = read_units(root)
@@ -506,11 +507,14 @@ def validate(root, release=False, state_limit=10000):
     if not isinstance(task_data, dict):
         raise ProjectError("state/tasks.json must be an object.")
     tasks = index_rows(task_data.get("tasks", []), "id", "tasks", errors)
+    invalid_tasks = set()
     for tid, task in tasks.items():
+        prior_errors = len(errors)
         if task.get("status") not in {"todo", "in_progress", "uncertain", "done", "blocked", "stale"}:
             errors.append(f"Task {tid}: invalid status.")
         outputs = task.get("outputs", [])
         if not isinstance(outputs, list):
+            invalid_tasks.add(tid)
             errors.append(f"Task {tid}: outputs must be an array.")
             continue
         for output in outputs:
@@ -524,7 +528,11 @@ def validate(root, release=False, state_limit=10000):
             errors.append(f"Task {tid}: completion needs actual outputs and evidence.")
         if release and task.get("required", True) and task.get("status") != "done":
             errors.append(f"Required task {tid} is incomplete.")
+        if len(errors) > prior_errors:
+            invalid_tasks.add(tid)
 
+    specialists = specialist_status({k: v for k, v in tasks.items() if k not in invalid_tasks},
+                                    task_data.get("local_reason"), errors)
     state_metrics = {"state_exploration": "not_run"}
     if p.get("authoring_mode") == "renpy-native":
         mapping = p.get("native_scene_map", {})
@@ -541,6 +549,10 @@ def validate(root, release=False, state_limit=10000):
         warnings.append("Native mode: Python checks do not prove native control flow, text coverage or runtime behavior. Inspect and run the actual engine.")
     elif scenes and not errors:
         state_metrics = explore_states(scenes, variables, entry, state_limit, errors, warnings)
+    if release or stage in ("slice", "production"):
+        errors.extend(interface_errors(root, p))
+    if release or stage in ("script", "slice", "production"):
+        errors.extend(check_portrayals(characters, assets, release or stage == "production"))
     if release:
         if not units or not scenes:
             errors.append("Release requires source and complete scenes.")
@@ -571,6 +583,7 @@ def validate(root, release=False, state_limit=10000):
                 elif defect.get("severity") in {"blocker", "major"} and defect.get("status") != "verified":
                     errors.append(f"Unverified {defect.get('severity')} defect: {defect.get('id')}.")
     return {"ok": not errors, "errors": errors, "warnings": warnings,
+            "specialists": specialists,
             "metrics": {"source_units": len(u), "read_units": len(read_ids), "reviewed_coverage_units": covered,
                         "scenes": len(scenes), "reachable_scenes": len(reachable), "assets": len(assets),
                         "approved_assets": sum(a.get("status") == "approved" for a in assets.values()),
@@ -633,7 +646,8 @@ REVIEW_INPUTS = {
     "source": ("source", "direction/source-analysis.md", "direction/characters.md"),
     "literary": ("source", "script", "direction/characters.md", "direction/creative-direction.md", "game"),
     "design": ("source", "direction", "project.json"),
-    "visual": ("script", "assets", "game", "direction/visual-direction.md"),
+    "visual": ("script", "assets", "game", "direction/visual-direction.md", "direction/characters.md",
+               "direction/character-performance.md", "direction/interface-design.md", "direction/experience-design.md"),
     "audio": ("project.json", "script", "assets", "game", "direction/audio-direction.md"),
     "accessibility": ("project.json", "game", "script", "assets"),
 }
@@ -690,7 +704,7 @@ def review_status(root, review, current=None):
                 registry = read_json(contained(root, "assets/registry.json"), {"assets": []})
                 if isinstance(registry, dict) and isinstance(registry.get("assets"), list):
                     roots.extend(a["path"] for a in registry["assets"] if isinstance(a, dict) and isinstance(a.get("path"), str))
-            if kind == "literary":
+            if kind in {"literary", "visual"}:
                 native = load_project(root).get("native_scene_map", {})
                 if isinstance(native, dict):
                     roots.extend(v for v in native.values() if isinstance(v, str))
@@ -704,9 +718,99 @@ def review_status(root, review, current=None):
     return True, "current"
 
 
+# First substantive handoff due from each specialist. Later work stays in tasks.
+ROLE_STAGES = {
+    "analysis": ("vn-analyze-work", "vn-review-game"),
+    "direction": ("vn-design-experience", "vn-develop-visuals", "vn-design-characters",
+                  "vn-design-interface", "vn-produce-audio"),
+    "script": ("vn-adapt-script",),
+    "slice": ("vn-produce-art", "vn-stage-scenes", "vn-build-game"),
+    "release": ("vn-deliver-game",),
+}
+
+
+def specialist_status(tasks, local_reason, errors):
+    result = {skill: {"due": stage, "handoffs": [], "open": []}
+              for stage, skills in ROLE_STAGES.items() for skill in skills}
+    for tid, task in tasks.items():
+        if "skill" not in task:
+            continue  # Ordinary project tasks need not be specialist handoffs.
+        skill = task["skill"]
+        if not nonempty(skill) or skill not in result:
+            errors.append(f"Task {tid}: unknown specialist skill {skill!r}.")
+            continue
+        if task.get("status") != "done":
+            result[skill]["open"].append({"id": tid, "status": task.get("status"), "owner": task.get("owner")})
+            continue
+        mode = task.get("execution")
+        if not nonempty(task.get("owner")) or mode not in ("subagent", "local"):
+            errors.append(f"Task {tid}: identify the actual owner and execution (subagent or local).")
+            continue
+        if mode == "local" and not nonempty(task.get("local_reason", local_reason)):
+            errors.append(f"Task {tid}: record local_reason for direct work in the task or state/tasks.json.")
+            continue
+        result[skill]["handoffs"].append({"id": tid, "owner": task["owner"], "execution": mode})
+    return result
+
+
+def check_portrayals(characters, assets, require_files):
+    errors = []
+    for cid, row in characters.items():
+        mode = row.get("portrayal")
+        if mode not in ("reusable", "illustrated", "incidental", "unseen") or not nonempty(row.get("portrayal_reason")):
+            errors.append(f"Character {cid}: choose a portrayal and give a source-based portrayal_reason. See the character fields in the project contract.")
+            continue
+        if not require_files or mode in ("unseen", "incidental"):
+            continue
+        master = row.get("master_asset")
+        asset = assets.get(master, {}) if nonempty(master) else {}
+        if (asset.get("kind") not in ("sprite", "other") or asset.get("status") != "approved"
+                or Path(str(asset.get("path"))).suffix.lower() not in {".png", ".webp", ".jpg", ".jpeg", ".avif", ".svg"}):
+            errors.append(f"Character {cid}: supply an approved separate identity study or sprite as master_asset. An event CG alone cannot serve as the master.")
+        if mode == "reusable":
+            ids = row.get("sprite_assets")
+            if not isinstance(ids, list) or not ids or any(
+                    not nonempty(a) or assets.get(a, {}).get("kind") != "sprite"
+                    or assets[a].get("status") != "approved" for a in ids):
+                errors.append(f"Character {cid}: reusable portrayal needs approved sprite_assets for the actual performance.")
+    return errors
+
+
+def interface_errors(root, project):
+    sources = project.get("ui_sources")
+    if not isinstance(sources, list) or not sources:
+        return ["Declare the implemented interface in project.json ui_sources (game/*.rpy). Inspect real reading and return screens."]
+    template = Path(__file__).resolve().parents[2] / "vn-build-game/assets/reading_ui.rpy"
+    if not template.is_file():
+        return ["Missing the plugin's reading_ui.rpy comparison template. Restore the complete plugin package."]
+    def body(path):
+        return [line.rstrip() for line in path.read_bytes().splitlines()
+                if line.strip() and not line.lstrip().startswith(b"#")]
+
+    neutral = body(template)
+    errors, authored = [], False
+    for rel in sources:
+        try:
+            path = contained(root, rel)
+            if not (path.is_relative_to(Path(root).resolve() / "game") and path.suffix == ".rpy"
+                    and path.is_file() and path.stat().st_size):
+                errors.append(f"Missing or invalid interface source under game/: {rel}.")
+            else:
+                lines = body(path)
+                if lines and lines != neutral:
+                    authored = True
+        except ProjectError as exc:
+            errors.append(str(exc))
+    if not authored:
+        errors.append("Only the unchanged engineering UI scaffold or missing files were supplied. Implement the design and include any separate override in ui_sources.")
+    return errors
+
+
 GATE_FILES = {
     "analysis": ["direction/source-analysis.md", "direction/characters.md", "source/extraction-review.md"],
-    "direction": ["direction/creative-direction.md", "direction/experience-design.md", "direction/production-plan.md"],
+    "direction": ["direction/creative-direction.md", "direction/experience-design.md", "direction/production-plan.md",
+                  "direction/visual-direction.md", "direction/character-performance.md", "direction/interface-design.md",
+                  "direction/style-validation.md"],
     "script": [],
     "slice": ["direction/slice-plan.md"],
     "production": [],
@@ -722,7 +826,7 @@ GATE_REVIEWS = {
 def gate(root, stage):
     if stage not in STAGES:
         raise ProjectError(f"Unknown gate: {stage}")
-    result = validate(root, release=stage == "release")
+    result = validate(root, release=stage == "release", stage=stage)
     errors = result["errors"]
     index = STAGES.index(stage)
     for name in STAGES[:index + 1]:
@@ -730,6 +834,9 @@ def gate(root, stage):
             path = contained(root, rel)
             if not path.is_file() or not path.stat().st_size:
                 errors.append(f"Gate {stage}: missing nonempty artifact {rel}.")
+    for skill, info in result["specialists"].items():
+        if STAGES.index(info["due"]) <= index and not info["handoffs"]:
+            errors.append(f"Gate {stage}: missing completed handoff for {skill} in state/tasks.json (due by {info['due']}). Inspect existing work before migrating older tasks.")
     metrics = result["metrics"]
     if not metrics["source_units"] or metrics["read_units"] != metrics["source_units"]:
         errors.append("Gate requires documented reading of every imported source unit.")
@@ -747,6 +854,11 @@ def gate(root, stage):
         contained(root, path.relative_to(root).as_posix())
         review = read_json(path)
         valid, reason = review_status(root, review, current)
+        if valid and review.get("kind") == "visual" and not any(
+                rel.startswith("qa/") and Path(rel).suffix.lower() in
+                {".png", ".jpg", ".jpeg", ".webp", ".avif", ".mp4", ".webm", ".mov", ".mkv", ".gif"}
+                for rel in review["evidence_paths"]):
+            valid, reason = False, "Attach inspected Ren'Py frames or a recording under qa/ to the visual review with --evidence."
         if valid:
             reviews.append(review)
         else:

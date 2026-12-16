@@ -78,6 +78,8 @@ Write `direction/characters.md`. Give important characters adequate evidence; ke
 - Record explicit constraints on appearance, clothing, bodies, age, and possessions; leave unspecified details open.
 - Describe the concrete history, power, trust, and misunderstanding within relationships; do not automatically convert these into scores.
 
+Link the complete book's aliases, silent appearances, contrary accounts and late corrections to source IDs. Hand this record to [character design](../vn-design-characters/SKILL.md) for an independent source pass and resolve disagreements before approving visual commitments.
+
 Do not deliver personality adjectives as a substitute for characterization.
 Distinguishable voices should arise from circumstances and speech habits, without giving every person an exaggerated verbal gimmick.
 

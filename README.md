@@ -8,7 +8,7 @@ An AI production workflow for turning complete novels into Ren'Py visual novels,
 with art, sound, and interaction designed around each story.
 
 [![Engine: Ren'Py](https://img.shields.io/badge/engine-Ren%27Py-8b5e3c?style=flat-square)](https://www.renpy.org/)
-[![11 production skills](https://img.shields.io/badge/workflow-11%20skills-43676b?style=flat-square)](skills/)
+[![13 production skills](https://img.shields.io/badge/workflow-13%20skills-43676b?style=flat-square)](skills/)
 
 [Get started](#get-started) · [How it works](#how-it-works) · [Documentation](#documentation) · [Contribute](#contributing)
 
@@ -27,7 +27,7 @@ Every project begins with the novel's characters, voice, atmosphere, and structu
 - **Scenes that work together.** Coordinate character performance, composition, music, effects, and reading rhythm in the playable game.
 - **Room to refine.** Review the complete experience, fix observed weaknesses, and keep an editable project that can grow over multiple sessions.
 
-One project director coordinates ten specialist skills. You provide the novel and your intentions; the director organizes the production work.
+One project director coordinates twelve specialist skills. A character designer traces the cast through the whole book and decides when to use portraits, illustrated scenes or an unseen presence. An interface designer carries the story’s visual identity from the title through reading, history and return. You provide the novel and your intentions; the director organizes the production work.
 
 ## Get started
 
@@ -52,7 +52,7 @@ Read skills/vn-direct-project/SKILL.md and use Novel Visual Studio to adapt
 the supplied complete novel into a finished Ren'Py visual novel.
 
 Develop the art, interaction, sound, and staging from the work itself.
-Follow the director's specialist skills and production workflow. Create
+Use subagents for independent specialist work throughout production. Create
 the game in a separate project folder, review and refine the complete
 experience, and deliver the playable build with its editable source.
 ```

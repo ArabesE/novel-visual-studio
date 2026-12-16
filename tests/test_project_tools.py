@@ -45,6 +45,8 @@ GATE_ARTIFACTS = (
     "direction/source-analysis.md", "direction/characters.md",
     "source/extraction-review.md", "direction/creative-direction.md",
     "direction/experience-design.md", "direction/production-plan.md",
+    "direction/character-performance.md", "direction/visual-direction.md",
+    "direction/interface-design.md", "direction/style-validation.md",
     "direction/slice-plan.md", "direction/save-compatibility.md",
     "release/README.md",
 )
@@ -203,10 +205,14 @@ class ProjectCase(unittest.TestCase):
             "human_playtest": ["continuous_playthrough", "runtime_interaction"],
             "release": ["release_inspection", "runtime_interaction"],
         }
+        evidence = []
+        if kind == "visual":
+            evidence = [f"qa/frames/{scope}.png"]
+            self.put(evidence[0], tiny_png())
         receipt = vn_project.record_review(argparse.Namespace(
             project=self.root, kind=kind, reviewer_type=reviewer_type,
             reviewer="Unit-test identity fixture", scope=scope, result=result,
-            findings_file=findings, evidence=[], method=defaults[kind] if methods is None else methods,
+            findings_file=findings, evidence=evidence, method=defaults[kind] if methods is None else methods,
             observed=["Synthetic unit-test observation metadata only; no experience certification."] if observed is None else observed))
         return self.get(f"qa/reviews/{receipt['review_id']}.json")
 
@@ -220,9 +226,15 @@ class ProjectCase(unittest.TestCase):
     def release_fixture(self, *, public=False):
         self.valid_project()
         self.project(engine_version="8.6.2.26112614", targets=["linux"],
-                     ui_status="designed", public_release=public)
+                     ui_status="designed", ui_sources=["game/reading_ui.rpy"], public_release=public)
         compiled = vn_renpy.compile_project(self.root)
         self.assertTrue(compiled["ok"], compiled)
+        self.put("game/reading_ui.rpy", 'screen test_fixture():\n    text "Fixture only"\n')
+        self.put("state/tasks.json", {"local_reason": "Offline unit fixture", "tasks": [
+            {"id": "t_" + skill.replace("-", "_"), "skill": skill, "owner": "fixture",
+             "execution": "local", "status": "done", "outputs": ["direction/production-plan.md"],
+             "evidence": "Synthetic task metadata only."}
+            for group in vn_checks.ROLE_STAGES.values() for skill in group]})
         for path in GATE_ARTIFACTS:
             self.put(path, "Unit-test artifact for metadata validation only.\n")
         self.put("direction/engine-provenance.json", {

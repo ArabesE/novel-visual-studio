@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Character Design"
+  short_description: "Research the cast and create character art and variants"
+  default_prompt: "Use $vn-design-characters to develop this cast from the full source and produce the character assets the scenes need."
+
+policy:
+  allow_implicit_invocation: false

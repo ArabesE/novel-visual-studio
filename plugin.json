@@ -19,7 +19,7 @@
         ],
         "developerName": "BlurredHuman",
         "displayName": "Novel Visual Studio",
-        "longDescription": "Turn a complete supplied novel into a work-specific Ren'Py visual novel through full-source reading, editorial decisions, compared creative treatments, complete adaptation, art and audio production, scene staging, continuous-scene review, and verified delivery. One director coordinates ten specialist skills. Includes tools for source import, editorial coverage, assets, state, recovery, Ren'Py compilation, method-specific review evidence, SDK-bound execution records, and release freezing. Actual listening and core-interaction testing are required for their respective acceptance; complete first versions remain candidates until reviewed. Browser delivery uses genuine Ren'Py exports. Uses the host's actual media and runtime capabilities; does not bundle media services or the SDK. All plugin instructions are English; game and conversation languages follow the user.",
+        "longDescription": "Turn a complete supplied novel into a work-specific Ren'Py visual novel through full-source reading, editorial decisions, compared creative treatments, complete adaptation, art and audio production, scene staging, continuous-scene review, and verified delivery. One director coordinates twelve specialist skills, including character design and interface art, and delegates independent work when available. Includes tools for source import, editorial coverage, assets, state, recovery, Ren'Py compilation, method-specific review evidence, SDK-bound execution records, and release freezing. Actual listening and core-interaction testing are required for their respective acceptance; complete first versions remain candidates until reviewed. Browser delivery uses genuine Ren'Py exports. Uses the host's actual media and runtime capabilities; does not bundle media services or the SDK. All plugin instructions are English; game and conversation languages follow the user.",
         "shortDescription": "Craft a novel into a full game"
       }
     }
@@ -33,5 +33,5 @@
     "game production"
   ],
   "name": "novel-visual-studio",
-  "version": "0.3.0"
+  "version": "0.4.0"
 }

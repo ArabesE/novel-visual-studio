@@ -35,6 +35,8 @@ description: Integrate adapted scenes, characters, art, and sound into playable 
 
 ## 2. Direct composition, space, and bodies
 
+Rehearse the [chosen portrayal](../vn-design-characters/SKILL.md) with [interface design](../vn-design-interface/SKILL.md). Preserve deliberate absence, verify that the speaker and listener read as intended, and request missing poses, inserts or layout fixes at the exact failing beats. When a sprite changes, check that the old figure disappears and any listener remains.
+
 1. Use storyboards or lightweight rehearsal to establish major compositions, gaze, movement direction, and focal changes.
 2. Make standing, seating, and contact with objects physically coherent, including relative scale, perspective, and occlusion.
 3. Give speakers and listeners meaningful performances. Tension, averted gaze, or an interrupted gesture may communicate more accurately than a facial swap.

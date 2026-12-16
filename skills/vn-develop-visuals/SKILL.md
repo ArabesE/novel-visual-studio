@@ -43,17 +43,11 @@ description: Develop a work-specific visual language and character performance d
 7. Record why a treatment was selected or rejected. Combine compatible findings or replace the candidates when none fits.
 8. Form rules for this work. Do not turn the selected result into a genre preset for unrelated novels.
 
-## 3. Define character appearance and performance
+## 3. Coordinate character and interface art
 
-1. Establish identity continuity through silhouette, body proportions, apparent age, facial structure, hair, and other relevant traits; retain source ambiguity where needed.
-2. Describe self-presentation, how others perceive the character, concealed feelings, and differences across relationships.
-3. Derive posture, weight distribution, gesture, gaze, personal distance, and use of clothing from those distinctions.
-4. Design the required speaking, listening, hesitating, deflecting, restrained, and fatigued performances. Use the whole body when a facial change is insufficient.
-5. Organize variation by context: solitude and company, ordinary life and crisis, earlier and later development. Explain the connecting identity.
-6. Record relative heights, scale, gaze levels, and contact with people or objects for compositing and scene direction.
-7. Check whether age, occupation, culture, or physical traits have become shorthand stereotypes. Return to the individual and the source.
+Set the shared shape, light, scale, viewpoint and typography with [character design](../vn-design-characters/SKILL.md) and [interface design](../vn-design-interface/SKILL.md). They own their designs and production files. Bring their studies together on the same passage before choosing the direction.
 
-Choose a sustained character-presentation method before full art production. For dialogue-heavy work, prototype reusable backgrounds with portraits or character sprites alongside any proposed full-scene treatment. Compare speaker recognition, listener reactions, changes of attitude, and revision cost over an actual exchange. Define when ordinary performance gives way to event CGs, object inserts, or a deliberate offscreen view. A portrait is one possible method; the required outcome is legible attribution and adequate performance throughout ordinary reading. A character's face baked into a background does not automatically provide those functions.
+Compare figures together and in their environments. Inspect age, proportion, sightlines, gesture, contact, relative scale, costume, viewing distance and permitted reveals. For an intentionally unseen figure inspect the effect of absence. Challenge stereotypes and a generic emotion grid. Give the interface room to shape the composition, including the most text-heavy and smallest layouts. Resolve conflicts between legibility, acting and atmosphere in the actual frame.
 
 ## 4. Define a complete visual grammar
 
@@ -81,10 +75,10 @@ Judge whether the visual grammar carries changes of attitude, distance, or knowl
 ## Deliverables and handoff
 
 - Write `direction/visual-direction.md` with source-based goals, selected grammar, limitations, and production rules.
-- Write `direction/character-performance.md` with identity anchors, relationship-specific behavior, body performance, and continuity requirements.
+- Integrate the character and interface leads’ studies by reference in the comparison. Respect their separate file ownership.
 - Write `direction/style-validation.md` with compared passages, treatments, actual evidence, rejected decisions, and remaining defects.
 - Record reference provenance and distinguish studying a reference from having permission to distribute it.
-- Hand approved direction and version dependencies to `vn-produce-art`, `vn-produce-audio`, and `vn-stage-scenes`.
+- Hand approved direction and version dependencies to `vn-design-characters`, `vn-design-interface`, `vn-produce-art`, `vn-produce-audio`, and `vn-stage-scenes`.
 - Follow the shared-file owner when proposing registry, task, dependency, or scene changes; avoid concurrent edits to shared JSON.
 
 ## Acceptance and revision

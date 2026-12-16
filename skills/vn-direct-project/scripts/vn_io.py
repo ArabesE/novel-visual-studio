@@ -47,7 +47,7 @@ def contained(root, rel):
     if not isinstance(rel, str) or not rel or "\\" in rel:
         raise ProjectError(f"Invalid relative path: {rel!r}")
     p = PurePosixPath(rel)
-    if p.is_absolute() or ".." in p.parts or ":" in p.parts[0]:
+    if not p.parts or p.is_absolute() or ".." in p.parts or ":" in p.parts[0]:
         raise ProjectError(f"Path must stay inside the project: {rel!r}")
     base = Path(root).resolve()
     result = base.joinpath(*p.parts)

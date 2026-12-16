@@ -23,6 +23,8 @@ If a global premise lacks source support, return that decision to analysis or di
 Write `direction/experience-design.md` as the experience specification, not a second executable script.
 Respect task ownership. Submit changes to shared scene/state files for their serial owner unless this task explicitly owns them.
 
+Give [interface design](../vn-design-interface/SKILL.md) the reader's role, task flows, focus and recovery behavior, constraints and real text. Compare their working proposals against those tasks. Own behavior and usability. They own screen art, layout and presentation files.
+
 ## 1. Define the player's position
 
 Describe who the player is in relation to the work and what participation should accomplish.

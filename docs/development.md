@@ -37,7 +37,7 @@ Keep each game in its own project directory. Novels, generated assets, progress,
 
 ## Skill index
 
-The director loads specialist guidance when needed. These are production responsibilities, not a requirement to run eleven concurrent agents.
+The director coordinates twelve specialists across production. Where permitted, the director dispatches independent work to subagents, gives each a distinct output and reuses available slots as the project advances. Run `status` to see assigned work and completed handoffs. See [specialist handoffs](../skills/vn-direct-project/references/project-contract.md#specialist-handoffs) for older projects and environments without delegation.
 
 | Skill | Responsibility |
 | --- | --- |
@@ -46,6 +46,8 @@ The director loads specialist guidance when needed. These are production respons
 | [Adapt the script](../skills/vn-adapt-script/SKILL.md) | Whole-work scene architecture and authoritative script. |
 | [Design the experience](../skills/vn-design-experience/SKILL.md) | Player role, interaction, reading, accessibility, and interface. |
 | [Develop the visuals](../skills/vn-develop-visuals/SKILL.md) | Work-specific visual language and compared creative treatments. |
+| [Design the characters](../skills/vn-design-characters/SKILL.md) | Whole-book evidence, independent studies, choices about visibility, sprites and acting variants. |
+| [Design the interface](../skills/vn-design-interface/SKILL.md) | Typography, screen composition, interface art, working styles and screen transitions. |
 | [Produce the art](../skills/vn-produce-art/SKILL.md) | Actual art assets, editable production routes, variants, and consistency. |
 | [Produce the audio](../skills/vn-produce-audio/SKILL.md) | Music, ambience, effects, voice decisions, and listening review. |
 | [Stage the scenes](../skills/vn-stage-scenes/SKILL.md) | Character performance, space, consequential actions, pacing, and cues. |
@@ -71,6 +73,8 @@ Every project command takes `--project <project-root>`. Read the relevant subcom
 | `compile-renpy` | Compile supported scene data and registered media into Ren'Py. |
 | `record-run`, `record-review` | Retain real execution results and reviews already performed. |
 | `freeze`, `verify-freeze` | Bind and verify accepted content, evidence, and actual distribution files. |
+
+For projects started before 0.4, inspect existing assets and tasks before continuing. The [character fields](../skills/vn-direct-project/references/project-contract.md#character-fields) distinguish unseen, incidental, illustrated and reusable portrayals. The slice checks the actual UI source paths and needs captured visual evidence. Use the [stage requirements](../skills/vn-direct-project/references/quality-gates.md) to locate missing work. Retain earlier art and reviews where still valid.
 
 Production records cover speaker attribution, consequential objects and actions, character performance, event illustrations, and distinct sound functions. Art and audio guidance describes editable production routes and early rehearsals in the game. Reviews follow those choices into actual frames and cues. See the specialist references for the detailed workflows.
 

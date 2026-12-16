@@ -34,7 +34,7 @@ description: Produce, edit, and verify actual visual assets for a novel adaptati
 
 ## 2. Build and verify masters
 
-1. Produce character identity masters with the proportions, silhouette, recognizable details, clothing, and relevant angles defined by direction.
+1. Obtain approved references from [character design](../vn-design-characters/SKILL.md) before dependent event illustrations. That lead owns character masters and variants. Produce assigned parts under that direction, with one owner per file. Preserve intentional absence and limited views.
 2. Produce environment masters with coherent layout, perspective, scale, movement routes, contact surfaces, and lighting.
 3. Establish recurrent objects and spatial relationships before making dependent illustrations or animation.
 4. Combine masters with each other, actual text, and interface elements at target resolution.
@@ -53,7 +53,7 @@ description: Produce, edit, and verify actual visual assets for a novel adaptati
    Compare visible details with the exact passage being shown, including claims that an object, trace, person, or action is absent. A generated background must not silently contradict a witness or settle an intentionally uncertain fact. Deliberate subjectivity or visual contradiction needs a source-based interpretation and scene review.
 7. For backgrounds, preserve layout and geography across time, weather, camera position, and narrative changes.
 8. For animation, validate poses, transitions, clipping, timing, and a suitable still or reduced-motion presentation.
-9. Build actual title, settings, saves, history, chapter, ending, and credits resources as required by the product design.
+9. Supply the specific illustration, icon, texture and state exports assigned by [interface design](../vn-design-interface/SKILL.md). Inspect them in actual layouts.
 10. Preserve intentional differences across narrative layers without allowing accidental stylistic drift.
 
 ## 4. Save, register, and technically inspect actual files

@@ -1,0 +1,7 @@
+interface:
+  display_name: "VN Interface Art Direction"
+  short_description: "Design and realize a story-specific game interface"
+  default_prompt: "Use $vn-design-interface to design and implement the visual identity across reading and navigation screens."
+
+policy:
+  allow_implicit_invocation: false

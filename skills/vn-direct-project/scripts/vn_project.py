@@ -35,7 +35,7 @@ def init_project(args):
     value = {"schema_version": 1, "id": slug, "title": args.title, "language": args.language,
              "scope": "full", "authoring_mode": "scene-json", "engine": "renpy",
              "engine_version": None, "targets": [], "entry_scene": None,
-             "required_audio": False, "audio_mode": None, "public_release": False, "ui_status": "scaffold",
+             "required_audio": False, "audio_mode": None, "public_release": False, "ui_status": "scaffold", "ui_sources": [],
              "font_asset": None, "native_scene_map": {}, "additional_inputs": []}
     write_json(root / "project.json", value)
     for rel, data in {
@@ -45,7 +45,7 @@ def init_project(args):
         "state/dependencies.json": {"edges": []}, "qa/defects.json": []
     }.items():
         write_json(contained(root, rel), data)
-    return {"ok": True, "project": str(root), "next": "Import the complete source, probe actual tools, and read the source before selecting a design."}
+    return {"ok": True, "project": str(root), "next": "Run status for specialist handoffs. Assign ready work, import the complete source, probe tools and read the source before selecting a design."}
 
 
 def import_source(args):
@@ -334,6 +334,7 @@ def main():
         elif args.action == "status":
             checked = validate(args.project)
             result = {"ok": True, "title": load_project(args.project)["title"], "metrics": checked["metrics"],
+                      "specialists": checked["specialists"],
                       "errors": checked["errors"], "warnings": checked["warnings"],
                       "note": "Counts describe recorded artifacts; they do not certify reading, artistic quality or human playtesting."}
         elif args.action == "check":

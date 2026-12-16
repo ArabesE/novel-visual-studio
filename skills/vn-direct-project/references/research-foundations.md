@@ -52,7 +52,20 @@ These cases were examined on 2026-12-09. Creator accounts establish their stated
 
 An actual toolchain may use supported image generation/editing and aligned exports instead of the cited painting tools, or synthesis/licensed recordings instead of the cited DAWs. Test whether it can perform the required revisions. Do not prescribe paid tools, human staffing, or a legacy engine merely because a reference used them, and do not copy commercial game assets into the adaptation.
 
+### Character and interface production
+
+Additional first-person accounts reviewed on 2026-12-16. These describe particular production decisions. Use the questions below to evaluate new work independently.
+
+| Source | Process reported by the creator | Question to test |
+| --- | --- | --- |
+| [Katawa Shoujo character design retrospective](https://katawashoujo.blogspot.com/2010/10/in-case-of-emi-ibarazaki.html) | Daily and athletic depictions used different equipment. Maintaining the character across multiple artists and CGs prompted revisions and a character sheet. | Which traits stay fixed, which change with circumstances, and can someone else draw the next shot from the reference? |
+| [Senpai Game expression workflow](https://itch.io/blog/762711/how-i-created-thousands-of-facial-expressions) | The developer read the script, sketched line-specific expressions, recognized reusable patterns and combined transparent feature layers in Ren'Py. | Which changes actually convey a new intention? Does the exchange require a different posture or framing? Ignore theoretical combination counts. |
+| [ingthing's VN;Conf presentation](https://ingthing.dev/vision-to-visuals/) | The speaker connects type and period details in Of Sense and Soul to its narrative distance. For Parasite in Love the team carried a medical viewpoint into settings, the title and evolving text presentation through screen art and shader work. | How does the source organize space and behavior across screens? Which elements must stay stable for access? |
+| [Coffee Talk UX development account](https://www.gamedeveloper.com/design/brewing-meaningful-ux-in-the-interactive-visual-novel-i-coffee-talk-i-) | The designer examined feedback and navigation, studied the physical brewing metaphor and planned notebook layouts in Photoshop for Unity. A later iteration used a phone. | Can a reader perform the task and still inhabit the intended role? Test revisions in context. The notebook was an intermediate design. |
+
 ## Primary engineering references
+
+- [Ren'Py layered images](https://www.renpy.org/doc/html/layeredimage.html) and [advanced GUI](https://www.renpy.org/doc/html/gui_advanced.html) cover selectable attributes and interface styles. Verify in the actual installed SDK.
 
 - [Ren'Py command line](https://www.renpy.org/doc/html/cli.html): inspect installed help because the CLI may change.
 - [Ren'Py text](https://www.renpy.org/doc/html/text.html): literal escaping, layout, typography and localization.

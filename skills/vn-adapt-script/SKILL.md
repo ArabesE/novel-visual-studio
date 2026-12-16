@@ -58,6 +58,7 @@ For each scene, supply source references, purpose, entry assumptions, exit chang
 Track motifs and unresolved promises across scene boundaries; a locally polished scene can still break the whole work.
 
 In `scene-json` mode, edit `script/scenes.json` using only the current contract:
+- Merge [portrayal decisions](../vn-direct-project/references/project-contract.md#character-fields) from character design. Include significant visible non-speakers and respect identity boundaries. Reconcile later asset IDs through the same owner.
 - Declare `characters` and `variables`; include valid `source_units`, `purpose`, `knowledge`, and `beats` per scene.
 - Use `say` with a character ID or a null speaker for text, and supported beat types for actual actions.
 - Keep `choice` as the final beat of its scene; give each option a valid target and compatible conditions/effects.

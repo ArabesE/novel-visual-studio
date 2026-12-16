@@ -77,6 +77,7 @@ Important `project.json` fields are:
 - `audio_mode: "sound" | "silent"`, explicitly recording the actual sound design. Initialization leaves it unset; the director chooses it from the work and the brief before audio acceptance. It is not inferred from file extensions or a limited scan of native code.
 - `required_audio`, recording whether the actual design requires sound. A false value does not waive listening when any sound is used.
 - `public_release`, determining whether public-release acceptance is being claimed.
+- `ui_sources` lists the actual project-owned `.rpy` files under `game/` that implement the interface, including separate overrides. From slice onward supply nonempty files with an implementation beyond the unmodified bundled scaffold. The comparison can detect a matching file, never the quality or actual use of a change. Check those in Ren'Py.
 - `ui_status`, initially `scaffold`; set to `designed` only after the interface is adapted and reviewed for this work.
 - `font_asset`, referencing the approved font when required; CJK release checks require an approved registered font and actual glyph/layout review.
 - `native_scene_map`, used for native authoring as described below.
@@ -121,11 +122,26 @@ An unresolved anomaly, missing coverage, stale source hash, or unsupported dispo
 
 ## 4. Authoritative scenes and compiler boundaries
 
+### Character fields
+
+In `script/scenes.json`, account for significant depicted people as well as speakers. Use stable internal IDs and spoiler-safe display names. Keep narration anonymous where the source calls for it. Leave `characters` empty for a work without individual characters. Never invent speakers to satisfy a check.
+
+From the script gate, include `portrayal` and a nonempty `portrayal_reason` for each character. Cite the source or the applicable entry in `direction/character-performance.md`. Choose the most demanding treatment used anywhere in the work and specify changes by beat in staging. The script owner merges these from character design.
+
+| Portrayal | Use | Additional requirements by production |
+| --- | --- | --- |
+| `reusable` | In-game sprite, portrait or reusable character layers, possibly mixed with CGs | `master_asset` and nonempty `sprite_assets` listing approved registry IDs of kind `sprite`. An approved stand-alone sprite may also serve as master. |
+| `illustrated` | Recurring depiction in illustrations or partial views without stand-alone in-game sprites | `master_asset` only. Use a separate visual study that defines only the permitted features. |
+| `incidental` | One-off depiction resolved inside a shot | Verify against the passage and composition. No separate master required. |
+| `unseen` | No visual depiction | Inspect how absence, voice or attribution works. No character image required. |
+
+For `master_asset` use an approved registry ID of kind `sprite` or `other` with a viewable PNG, WebP, JPEG, AVIF or SVG export. Keep the editable source too. A lineup can cover several figures. The slice tests its representative cast before all later designs are finished. In review, match the roster to the book, verify the actual images, and trace exports into the game. The tools cannot tell who appears in an image or whether an omitted person should be present.
+
 Example `script/scenes.json` structure:
 
 ```json
 {
-  "characters":[{"id":"c_ellen","name":"Ellen"}],
+  "characters":[{"id":"c_ellen","name":"Ellen","portrayal":"incidental","portrayal_reason":"Her one appearance in u000001 is a single tableau of the denial."}],
   "variables":{"opened":false},
   "scenes":[{
     "id":"s_opening","source_units":["u000001"],
@@ -172,6 +188,18 @@ Generation does not automatically establish rights clearance. Match the recorded
 
 `state/tasks.json` is `{"tasks":[...]}`. Tasks contain `id/owner/status/outputs`; completed tasks require actual output files and `evidence`. External calls may record `operation_id/receipt_path`. Statuses are `todo/in_progress/uncertain/done/blocked/stale`. Required tasks default to true and must be complete for release. Assign separate output paths or an explicit serial merge responsibility.
 
+### Specialist handoffs
+
+Run `status` for every role's first due stage, completed handoffs and open task IDs. Read the corresponding task and inspect the work before accepting it. For each specialist contribution use one task with `skill` equal to its exact directory name, a real `owner` and `execution` of `subagent` or `local` by completion. Record a short `local_reason` on locally handled tasks, or once at the top of `state/tasks.json` for a shared limitation. Use separate tasks for additional contributions. Ordinary bookkeeping tasks may omit `skill`.
+
+```json
+{"tasks":[{"id":"cast_study","skill":"vn-design-characters","owner":"cast-designer","status":"in_progress","execution":"subagent","outputs":["direction/character-performance.md"]}]}
+```
+
+Use that execution value only after dispatch. Mark a task done with actual evidence after merging and verifying its specific output. Name the initial study separately from later asset production. An intentional absence still needs the relevant design work, such as the sound lead inspecting silence. For a text-only work, art can deliver typography and screen compositions. Delivery's pre-freeze handoff covers a verified package and handover instructions. Do not create a task that requires a successful freeze to pass its own prerequisites.
+
+For older projects, map existing work to real responsibilities and inspect outputs. If authorship is uncertain, perform and attribute a fresh verification or repair. Do not guess historical delegation. Add missing direction, cast and UI records based on actual work. Rerun affected reviews with current captures. Preserve unrelated evidence.
+
 `state/dependencies.json` is `{"edges":[{"from":"scene:s_opening","to":"asset:voice_first"}]}`: `to` depends on `from`.
 Supported node forms are `source:<unit>`, `scene:<scene>`, `asset:<asset>`, `task:<task>`, `review:<review>`, and `file:<relative-path>`.
 Include indirect consequences: text to voice/subtitles/timing/localization, clothing to every variant, and choices to later state. `invalidate --project <root> --node <node> --reason <reason>` propagates invalidation; repeat `--node` for multiple roots. Unregistered dependencies cannot be inferred, so snapshot comparison provides an additional change check.
@@ -186,8 +214,10 @@ python <absolute-tool-path> record-review --project <project-root>
   --scope full --result pass --findings-file qa/visual-review.md
   --method visual_inspection
   --observed "<specific observation from the inspected Ren'Py scene>"
-  --evidence qa/frames/ordinary-scene.png qa/frames/key-scene.png
+  --evidence qa/frames/entry.png qa/frames/ordinary-scene.png qa/frames/history.png
 ```
+
+For a visual pass to count at a gate, attach inspected images or video under `qa/` (PNG, JPEG, WebP, AVIF, GIF, MP4, WebM, MOV or MKV). Cover ordinary character presentation or its deliberate absence and the interface journey, including interruption and return. A contact sheet or recording may contain several states. The gate checks path, extension and hashed presence only. Review the actual sequence and explain what worked and what failed.
 
 The line breaks above are for display; supply arguments as one command or use the shell's appropriate continuation syntax. Choose the actual result and scope instead of copying the example's pass verdict.
 
@@ -247,7 +277,7 @@ The current `vn_checks.REVIEW_INPUTS` mapping compares these paths:
 | `source` | `source/`, `direction/source-analysis.md`, `direction/characters.md` |
 | `literary` | `source/`, `script/`, `direction/characters.md`, `direction/creative-direction.md`, `game/` |
 | `design` | `source/`, `direction/`, `project.json` |
-| `visual` | `script/`, `assets/`, `game/`, `direction/visual-direction.md` |
+| `visual` | `script/`, `assets/`, `game/`, mapped native scenes, and `direction/` files `visual-direction.md`, `characters.md`, `character-performance.md`, `interface-design.md`, `experience-design.md` |
 | `audio` | `project.json`, `script/`, `assets/`, `game/`, `direction/audio-direction.md` |
 | `accessibility` | `project.json`, `game/`, `script/`, `assets/` |
 | Other kinds | The entire tracked input inventory |

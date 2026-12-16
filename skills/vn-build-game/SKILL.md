@@ -64,7 +64,9 @@ The lightweight compiler is an engineering starting point. Its supported fields 
 
 ## Implement reading, state, and staging
 
-Start with a runnable scene, then implement the agreed experience. Adapt neutral runtime components to the work's approved interface and presentation.
+Start with a runnable scene. Assign screen and style files with [interface design](../vn-design-interface/SKILL.md). The compiler creates `game/reading_ui.rpy` only if absent. Adapt or replace it, or implement a verified override. List actual implementation paths in `project.json` under `ui_sources` before the slice. Exercise the real screens after recompilation.
+
+For [character performance](../vn-design-characters/SKILL.md), the lightweight compiler uses a different image tag for each asset ID. Explicitly hide the preceding sprite before showing a replacement within the same interaction. Test the result. For shared tags, layered attributes or bespoke portrait controls, use project-owned native code under the authority rules. Ensure referenced layers and UI assets actually reach the build. Registry entries alone do not copy files.
 Implement the promised text speed, instant reveal, auto-advance, history, read-text skipping, saving, loading, exit, and resume behavior.
 Distinguish backlog, rollback, and choosing again; implement the work's deliberate restrictions and clear feedback.
 Provide complete navigation for each claimed input method. Check focus, input prompts, rapid advance, and pause behavior.
