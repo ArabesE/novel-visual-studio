@@ -12,6 +12,10 @@ description: Design, produce, and verify actual music, ambience, effects, and op
 - Use [audio design and acceptance](references/audio-production.md) when defining music, voice coverage, cue behavior, or listening checks.
 - For tool parameters, licenses, audio formats, and language support, consult actual capabilities and current official documentation.
 
+## Choose the audio source
+
+Prefer OpenAI Sound (`audiogen:generate-audio`) for new original instrumental music, ambience and discrete effects, including interface cues. Apply this per cue. Honor the user's choice, established production workflow and suitable existing assets. Follow [source selection and Sound production](references/audio-production.md#choose-a-source-for-each-cue) before rendering. This preference leaves voice casting and intentional silence unchanged.
+
 ## Establish what can actually be delivered
 
 1. Check available music, effect, and speech creation or editing, recording treatment, mixing, export, and listening capabilities.
@@ -44,7 +48,7 @@ Procedural sound is valid production. Render it to registered Ren'Py-compatible 
 3. Bind triggers to semantic beats and actual Ren'Py interaction or reveal events. Distinguish a cue before, during, or after speech; do not substitute the containing page's entry for that event. Use absolute time only for deliberately timed sequences.
 4. Design sustainable playback for slow readers, interruptible transitions for fast reading and skipping, and restorable state for saved games.
 5. Prepare usable entrances, endings, loops, or transitions for important musical changes; avoid restarting a track on every click.
-6. Choose original production, editing, licensed materials, or recording according to narrative purpose and feasible quality.
+6. Record the chosen source in the existing cue plan. When another route serves the cue better, briefly explain the reason. Retain the actual audio and editing inputs.
 7. Set scope from the work; do not impose a minimum number of tracks, effects, voiced lines, or minutes of music.
 8. Keep unstable dialogue linked to recording dependencies. Validate representative performances before expanding long-form voice production.
 9. Coordinate ownership before editing shared scenes, registry, tasks, or dependencies.

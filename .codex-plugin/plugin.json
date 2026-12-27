@@ -16,7 +16,7 @@
     "shortDescription": "Craft a novel into a full game"
   },
   "name": "novel-visual-studio",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "A complete-novel production workflow requiring Ren'Py, with work-specific literary analysis, art, interaction, audio, staging, substantive quality review, and verified delivery.",
   "author": {
     "name": "BlurredHuman"

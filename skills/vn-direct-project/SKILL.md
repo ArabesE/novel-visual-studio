@@ -35,7 +35,7 @@ If a novel is missing, ask for the text or its authorized location while prepari
 
 Default to the whole supplied work. Record whether it is a complete novel, excerpt, volume, or unfinished serial; do not promise unavailable chapters. Any abridgement or excerpt delivery needs a clear scope decision. A long book requires staged production and persistent state, not silent condensation.
 
-Inspect actual tools before promising image edits, character consistency, music generation, voices, OCR, or executable packages. Use available image-generation/editing capabilities for requested visual production. Use real audio tools, supplied assets, or suitable licensed material; audio prompts are not audio. Report a precise blocker when a required capability is unavailable and continue independent work.
+Inspect actual tools before promising image edits, character consistency, music generation, voices, OCR, or executable packages. Use available image-generation/editing capabilities for requested visual production. For new instrumental score, ambience and sound effects, prefer OpenAI Sound when available. Pass this preference and any project overrides to [audio production](../vn-produce-audio/SKILL.md). Keep suitable existing cues. If only the director has Sound access, handle the requested renders there and return the audio to the specialist. Assign one submitter per take. Report a precise blocker when a required capability is unavailable and continue independent work.
 
 ## Coordinate the production sequence
 
